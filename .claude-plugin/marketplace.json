@@ -1,0 +1,6 @@
+{
+  "name": "marble-statues-theme",
+  "owner": { "name": "guinea19820623-star" },
+  "description": "Claude Desktop 藝術雕像外觀：月光下的大理石雕像從夜色中浮現 / Marble statues rising out of the night for the Claude Desktop Code tab",
+  "plugins": [{ "name": "marble-statues-theme", "source": "./" }]
+}

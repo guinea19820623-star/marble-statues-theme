@@ -1,0 +1,27 @@
+{
+  "_note": "One entry per statue. scan: SMK open data (Public Domain Mark). maps: the arguments for maps.py (height in pixels, view yaw in degrees, ambient-occlusion rays). env: settings for plate.js and animate.js, in units of a statue 950 tall.",
+  "venus": {
+    "scan": "https://api.smk.dk/api/v1/download-3d/w0892g669_smk-venus-de-milo.stl",
+    "page": "https://open.smk.dk/artwork/image/KAS434",
+    "maps": [3800, 350, 12],
+    "env": { "STATUE_TITLE": "Venus de Milo", "TITLE_X": 268, "TITLE_BASE": 812, "TITLE_EM": 40 }
+  },
+  "moses": {
+    "scan": "https://api.smk.dk/api/v1/download-3d/pr76f835r_KAS243_small.stl",
+    "page": "https://open.smk.dk/artwork/image/KAS243",
+    "maps": [3800, 0, 12],
+    "env": { "STATUE_CHIN": 260, "STATUE_K": 0.45, "STATUE_LEFT": 226, "STATUE_DY": 215, "STATUE_FADE": 220, "STATUE_HEADBANDS": 10, "STATUE_HEADTOL": 2.0, "STATUE_BODYBANDS": 10, "STATUE_BODYTOL": 5.6, "STATUE_CUT": 1.1, "STATUE_CUTLEN": 14, "STATUE_CUTTOL": 1.2, "STATUE_CUTH": 0.65, "STATUE_CUTHLEN": 7, "STATUE_CUTHTOL": 0.65, "STATUE_TITLE": "Moses", "TITLE_RIGHT": 1540, "TITLE_BASE": 900, "TITLE_EM": 40 }
+  },
+  "athena": {
+    "scan": "https://api.smk.dk/api/v1/download-3d/pz50h152p_KAS255_small.stl",
+    "page": "https://open.smk.dk/artwork/image/KAS255",
+    "maps": [3800, 0, 12],
+    "env": { "STATUE_CHIN": 200, "STATUE_LEFT": 226, "STATUE_DETAIL": "236,326,335,394;192,262,242,310", "STATUE_DETAILBANDS": 10, "STATUE_DETAILTOL": 0.7, "STATUE_HEADBANDS": 11, "STATUE_HEADTOL": 1.15, "STATUE_BODYTOL": 3.8, "STATUE_CUTTOL": 0.6, "STATUE_CUTLEN": 11, "STATUE_TITLE": "Athena", "TITLE_RIGHT": 1540, "TITLE_BASE": 900, "TITLE_EM": 40 }
+  },
+  "caryatid": {
+    "scan": "https://api.smk.dk/api/v1/download-3d/6t053m586_KAS838_small.stl",
+    "page": "https://open.smk.dk/artwork/image/KAS838",
+    "maps": [3800, 0, 12],
+    "env": { "STATUE_CHIN": 155, "STATUE_HEADBANDS": 11, "STATUE_HEADTOL": 0.8, "STATUE_BODYTOL": 2.4, "STATUE_CUTTOL": 0.5, "STATUE_CUTLEN": 9, "STATUE_TITLE": "Caryatid", "TITLE_X": 268, "TITLE_BASE": 812, "TITLE_EM": 40 }
+  }
+}

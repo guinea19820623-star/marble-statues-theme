@@ -1,0 +1,13 @@
+{
+  "name": "marble-statues-theme",
+  "version": "1.0.0",
+  "description": "藝術雕像：米羅的維納斯、米開朗基羅的摩西、雅典娜與雅典衛城的女像柱，在夜色中從黑暗裡浮現成月光下的大理石，再用金色寫上名字；按雕像的名字切換，最右邊可播巴哈《G 弦之歌》。Marble statues rising out of the night for the Claude Desktop Code tab: the Venus de Milo, Michelangelo's Moses, Athena and a Caryatid of the Erechtheion, drawn from public-domain 3D scans, with Bach's Air to play.",
+  "author": {
+    "name": "guinea19820623-star",
+    "url": "https://github.com/guinea19820623-star"
+  },
+  "homepage": "https://github.com/guinea19820623-star/marble-statues-theme",
+  "repository": "https://github.com/guinea19820623-star/marble-statues-theme",
+  "license": "MIT AND OFL-1.1",
+  "keywords": ["theme", "backdrop", "statue", "sculpture", "marble", "classical", "venus-de-milo", "michelangelo", "night"]
+}
