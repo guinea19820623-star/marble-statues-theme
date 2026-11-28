@@ -23,5 +23,23 @@
     "page": "https://open.smk.dk/artwork/image/KAS838",
     "maps": [3800, 0, 12],
     "env": { "STATUE_CHIN": 155, "STATUE_HEADBANDS": 11, "STATUE_HEADTOL": 0.8, "STATUE_BODYTOL": 2.4, "STATUE_CUTTOL": 0.5, "STATUE_CUTLEN": 9, "STATUE_TITLE": "Caryatid", "TITLE_X": 268, "TITLE_BASE": 812, "TITLE_EM": 40 }
+  },
+  "augustus": {
+    "scan": "https://api.smk.dk/api/v1/download-3d/dj52w921d_KAS65_small.stl",
+    "page": "https://open.smk.dk/artwork/image/KAS65",
+    "maps": [3800, 0, 12],
+    "env": { "STATUE_CHIN": 135, "STATUE_K": 0.7, "STATUE_LEFT": 240, "STATUE_HEADBANDS": 11, "STATUE_HEADTOL": 1.15, "STATUE_BODYTOL": 4.8, "STATUE_CUT": 0.7, "STATUE_CUTTOL": 0.7, "STATUE_CUTLEN": 11, "STATUE_DETAIL": "175,676,209,710", "STATUE_DETAILBANDS": 9, "STATUE_DETAILTOL": 0.65, "STATUE_CUTDLEN": 9999, "STATUE_TITLE": "Augustus", "TITLE_RIGHT": 1540, "TITLE_BASE": 900, "TITLE_EM": 40 }
+  },
+  "polyhymnia": {
+    "scan": "https://api.smk.dk/api/v1/download-3d/z603r317c_KAS252_small.stl",
+    "page": "https://open.smk.dk/artwork/image/KAS252",
+    "maps": [3800, 0, 12],
+    "env": { "STATUE_CHIN": 140, "STATUE_HEADBANDS": 11, "STATUE_HEADTOL": 1.15, "STATUE_BODYTOL": 4.4, "STATUE_CUTTOL": 0.6, "STATUE_CUTLEN": 11, "STATUE_DETAIL": "282,270,392,350", "STATUE_DETAILBANDS": 10, "STATUE_DETAILTOL": 0.8, "STATUE_CUTD": 0.6, "STATUE_CUTDLEN": 14, "STATUE_TITLE": "Polyhymnia", "TITLE_X": 268, "TITLE_BASE": 812, "TITLE_EM": 40 }
+  },
+  "demosthenes": {
+    "scan": "https://api.smk.dk/api/v1/download-3d/v405sg31p_KAS629_small.stl",
+    "page": "https://open.smk.dk/artwork/image/KAS629",
+    "maps": [3800, 0, 12],
+    "env": { "STATUE_CHIN": 135, "STATUE_HEADBANDS": 11, "STATUE_HEADTOL": 0.8, "STATUE_BODYTOL": 2.4, "STATUE_CUT": 0.5, "STATUE_CUTTOL": 0.5, "STATUE_CUTLEN": 8, "STATUE_DETAIL": "196,430,272,530", "STATUE_DETAILBANDS": 10, "STATUE_DETAILTOL": 0.7, "STATUE_CUTDLEN": 12, "STATUE_TITLE": "Demosthenes", "TITLE_X": 268, "TITLE_BASE": 812, "TITLE_EM": 40 }
   }
 }

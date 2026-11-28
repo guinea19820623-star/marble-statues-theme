@@ -3,4 +3,7 @@ import { PLATE as venus } from './scene-venus.js'
 import { PLATE as moses } from './scene-moses.js'
 import { PLATE as athena } from './scene-athena.js'
 import { PLATE as caryatid } from './scene-caryatid.js'
-export const SCENES = { venus, moses, athena, caryatid }
+import { PLATE as augustus } from './scene-augustus.js'
+import { PLATE as polyhymnia } from './scene-polyhymnia.js'
+import { PLATE as demosthenes } from './scene-demosthenes.js'
+export const SCENES = { venus, moses, athena, caryatid, augustus, polyhymnia, demosthenes }

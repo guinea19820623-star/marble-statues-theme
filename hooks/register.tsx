@@ -3,13 +3,14 @@ import type { EngineInterface, Register, ThemeSetArgs } from 'claude-code'
 import { makeColors } from './make-colors.js'
 import { SCENES } from './scenes.js'
 
-// 藝術雕像 / Marble Statues: marble statues rise out of the night. Four plates: the Venus
-// de Milo and the Caryatid of the Erechtheion (right, title lower left),
-// Michelangelo's Moses and Athena Giustiniani (left, title lower right). Above
-// the prompt, one button per statue: the statue on show rises again; another
-// one fades the current statue into the dark and that statue rises instead.
-// "巴哈《G 弦之歌》" at the far right plays Bach's Air (United States Air Force
-// Band, public domain); press again to stop.
+// 藝術雕像 / Marble Statues: marble statues rise out of the night. Seven plates: the
+// Venus de Milo, the Caryatid of the Erechtheion, the muse Polyhymnia and
+// Demosthenes (right, title lower left), Michelangelo's Moses, Athena
+// Giustiniani and the Augustus of Prima Porta (left, title lower right). Above the prompt, one button per
+// statue: the statue on show rises again; another one fades the current statue
+// into the dark and that statue rises instead. "Bach's Air" at the far right
+// plays Bach's Air (United States Air Force Band, public domain); press again
+// to stop.
 const { theme, problems } = makeColors({
   label: '藝術雕像',
   id: 'marble-statues',
@@ -37,13 +38,16 @@ const OPENING_MS = 12_000
 const DISSOLVE_MS = 2_700
 const MUSIC = 'sounds/bach-air.mp3'
 
-type Statue = 'venus' | 'moses' | 'athena' | 'caryatid'
-// 按鈕的順序與名字、背景的替代文字、指令
+type Statue = 'venus' | 'moses' | 'athena' | 'caryatid' | 'augustus' | 'polyhymnia' | 'demosthenes'
+// 按鈕的順序與名字（按鈕用英文，看不懂中文的人也懂）、背景的替代文字、指令
 const STATUES: { id: Statue; label: string; alt: string; describe: string }[] = [
-  { id: 'venus', label: '維納斯', alt: '夜色裡一尊白色大理石的米羅的維納斯立在右側，左下用金色寫著 Venus de Milo', describe: '米羅的維納斯' },
-  { id: 'moses', label: '摩西', alt: '夜色裡米開朗基羅的摩西坐在左側，下半身沒入黑暗，右下用金色寫著 Moses', describe: '米開朗基羅的摩西' },
-  { id: 'athena', label: '雅典娜', alt: '夜色裡戴頭盔、持長矛的雅典娜立在左側，右下用金色寫著 Athena', describe: '雅典娜（朱斯提尼亞尼的密涅瓦）' },
-  { id: 'caryatid', label: '女像柱', alt: '夜色裡雅典衛城厄瑞克忒翁神廟的女像柱立在右側，左下用金色寫著 Caryatid', describe: '雅典衛城的女像柱' },
+  { id: 'venus', label: 'Venus', alt: '夜色裡一尊白色大理石的米羅的維納斯立在右側，左下用金色寫著 Venus de Milo', describe: '米羅的維納斯' },
+  { id: 'moses', label: 'Moses', alt: '夜色裡米開朗基羅的摩西坐在左側，下半身沒入黑暗，右下用金色寫著 Moses', describe: '米開朗基羅的摩西' },
+  { id: 'athena', label: 'Athena', alt: '夜色裡戴頭盔、持長矛的雅典娜立在左側，右下用金色寫著 Athena', describe: '雅典娜（朱斯提尼亞尼的密涅瓦）' },
+  { id: 'caryatid', label: 'Caryatid', alt: '夜色裡雅典衛城厄瑞克忒翁神廟的女像柱立在右側，左下用金色寫著 Caryatid', describe: '雅典衛城的女像柱' },
+  { id: 'augustus', label: 'Augustus', alt: '夜色裡身穿鎧甲、抬手演說的奧古斯都立在左側，右下用金色寫著 Augustus', describe: '第一門的奧古斯都' },
+  { id: 'polyhymnia', label: 'Polyhymnia', alt: '夜色裡裹著長袍、倚著岩石沉思的繆思波麗海妮雅立在右側，左下用金色寫著 Polyhymnia', describe: '繆思波麗海妮雅' },
+  { id: 'demosthenes', label: 'Demosthenes', alt: '夜色裡裹著長袍、低頭握著卷軸的演說家狄摩西尼立在右側，左下用金色寫著 Demosthenes', describe: '演說家狄摩西尼' },
 ]
 const ALT = Object.fromEntries(STATUES.map(s => [s.id, s.alt])) as Record<Statue, string>
 
@@ -221,6 +225,9 @@ export const register: Register = (on) => {
   on('command.run', { command: 'statue-moses' }, async $ => statueCommand($, st, 'moses'))
   on('command.run', { command: 'statue-athena' }, async $ => statueCommand($, st, 'athena'))
   on('command.run', { command: 'statue-caryatid' }, async $ => statueCommand($, st, 'caryatid'))
+  on('command.run', { command: 'statue-augustus' }, async $ => statueCommand($, st, 'augustus'))
+  on('command.run', { command: 'statue-polyhymnia' }, async $ => statueCommand($, st, 'polyhymnia'))
+  on('command.run', { command: 'statue-demosthenes' }, async $ => statueCommand($, st, 'demosthenes'))
 
   on('command.run', { command: 'statue-music' }, async $ => {
     if (!st.active) {
@@ -231,7 +238,7 @@ export const register: Register = (on) => {
     return { text: st.playing === undefined ? '巴哈《G 弦之歌》停止。' : '巴哈《G 弦之歌》。' }
   })
 
-  // 輸入框上方：左邊兩尊雕像，最右邊是音樂
+  // 輸入框上方：左邊是雕像，最右邊是音樂
   on('ui.render', { component: 'AbovePrompt' }, ($, e, next) => {
     if (!st.active || e.surface !== 'desktop' || e.props.hasSurvey) {
       return next(e)
@@ -244,7 +251,7 @@ export const register: Register = (on) => {
         <Box flexDirection="row" gap="md">
           {STATUES.map(s => <Button key={`statue-${s.id}`} label={s.label} onPress={() => choose($, st, s.id)} />)}
         </Box>
-        <Button key="statue-music" label={st.playing === undefined ? '巴哈《G 弦之歌》' : '停止《G 弦之歌》'} onPress={() => void music($, st)} />
+        <Button key="statue-music" label={st.playing === undefined ? "Bach's Air" : 'Stop'} onPress={() => void music($, st)} />
       </Box>
     )
   })
