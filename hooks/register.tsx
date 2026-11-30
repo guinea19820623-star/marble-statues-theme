@@ -180,10 +180,18 @@ function statueCommand($: EngineInterface, st: Show, id: Statue) {
 export const register: Register = (on) => {
   const st: Show = { statue: 'venus', phase: 'opening', play: 0, active: false }
 
+  // Every theme set, heard or made, takes the next number, and only the newest one
+  // that was not refused decides whether this theme stands: when two mods start at
+  // once, the answer to an older set can come back after a newer one was heard.
+  let sets = 0
+  let decided = 0
+
   on('theme.set', async ($, e, next) => {
+    const turn = ++sets
     const result = await next(e)
 
-    if (!('deny' in result)) {
+    if (!('deny' in result) && turn > decided) {
+      decided = turn
       follow($, st, isMine(e))
     }
 
@@ -191,9 +199,11 @@ export const register: Register = (on) => {
   })
 
   on('theme.clear', async ($, e, next) => {
+    const turn = ++sets
     const result = await next(e)
 
-    if (!('deny' in result)) {
+    if (!('deny' in result) && turn > decided) {
+      decided = turn
       follow($, st, false)
     }
 
@@ -210,12 +220,18 @@ export const register: Register = (on) => {
       await $.command.register({ name: `statue-${s.id}`, description: `${s.describe}（正在顯示時就重新浮現）` })
     }
     await $.command.register({ name: 'statue-music', description: '播放或停止巴哈《G 弦之歌》（美國空軍樂隊，公有領域）' })
+    const turn = ++sets
     const set = await $.theme.set(look)
 
     if (!set.isDrawn) {
       $.ui.status(set.reason)
     }
-    follow($, st, set.isDrawn || set.requestId !== undefined)
+    // The mod's own set may not pass through its own theme.set hook; if it did, or a newer set
+    // was heard meanwhile, that one has decided already.
+    if (turn > decided) {
+      decided = turn
+      follow($, st, set.isDrawn || set.requestId !== undefined)
+    }
     openPlate($, st)
 
     return next(e)
